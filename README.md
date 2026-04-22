@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Koaly — Proto
 
-## Getting Started
+Therapie, die nach dem Termin weitergeht. Klickbarer Prototyp.
 
-First, run the development server:
+**Live:** https://linja261.github.io/koaly-proto/
 
+## Was ist das?
+Design-Thinking-Sprint-Prototyp einer Gesundheits-App, die zwischen Physio-/Osteopathie-Terminen den Fortschritt trägt.
+
+Kern-Differenzierung:
+1. **Therapeut-invited Onboarding** — Erstkontakt läuft über den Therapeuten, nicht den App-Store
+2. **Dual-sided** — Patient und Therapeut arbeiten im selben Tool
+3. **Gesunde Fitness statt Körperoptik** — kein Strava-Wettkampf, keine Schönheits-Metriken
+
+## Stack
+- Next.js 16 (App Router, TypeScript strict)
+- Tailwind CSS 4 + shadcn/ui
+- Recharts für Charts
+- Static Export → GitHub Pages
+
+## Lokal starten
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Demo-Pfad
+1. `/` Pitch-Intro (3 Slides)
+2. `/willkommen` Therapeut-invited Onboarding
+3. `/heute` Tägliches Check-in (Training + Schmerz/Energie + Ernährung)
+4. `/training/1` Übung mit Set-Counter
+5. `/ernaehrung` Chips-Log
+6. `/upload` Dokument-Upload (Blutbild-Mock)
+7. `/whatsapp` Mock-Chat + Pro/Contra-Abwägung
+8. `/verlauf` Wochen-Charts
+9. `/settings` Reminder-Kanal-Toggle
+10. Header-Toggle → `/therapeut` Patient-Liste
+11. `/therapeut/anna` Patient-Detail mit Plan-Editor
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Hintergrund
+Teil des Design-Thinking-Sprints im KnowledgeOS (15_HEALTHAPP):
+- Personas, JTBD, Wettbewerber-Scan → `01_empathize.md`
+- Value Prop, User Journey, WhatsApp-Abwägung → `02_define.md`
+- Feature-Shortlist, Storyboard → `03_ideate.md`
+- Prototype-Scope → `04_prototype_scope.md`
