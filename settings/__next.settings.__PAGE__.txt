@@ -1,9 +1,9 @@
 1:"$Sreact.fragment"
-2:I[47257,["/koaly-proto/_next/static/chunks/0oxhxox85-g6s.js","/koaly-proto/_next/static/chunks/14d95v2q-d4b-.js","/koaly-proto/_next/static/chunks/06ry9xquc5ubs.js"],"ClientPageRoot"]
-3:I[32545,["/koaly-proto/_next/static/chunks/0oxhxox85-g6s.js","/koaly-proto/_next/static/chunks/14d95v2q-d4b-.js","/koaly-proto/_next/static/chunks/06ry9xquc5ubs.js","/koaly-proto/_next/static/chunks/0xh-6y7gyik9p.js"],"default"]
-6:I[97367,["/koaly-proto/_next/static/chunks/0oxhxox85-g6s.js","/koaly-proto/_next/static/chunks/14d95v2q-d4b-.js","/koaly-proto/_next/static/chunks/06ry9xquc5ubs.js"],"OutletBoundary"]
+2:I[47257,["/koaly-proto/_next/static/chunks/0eebejc4s_bj-.js","/koaly-proto/_next/static/chunks/14d95v2q-d4b-.js","/koaly-proto/_next/static/chunks/0u9-mnmqvy7vl.js"],"ClientPageRoot"]
+3:I[32545,["/koaly-proto/_next/static/chunks/0eebejc4s_bj-.js","/koaly-proto/_next/static/chunks/14d95v2q-d4b-.js","/koaly-proto/_next/static/chunks/0u9-mnmqvy7vl.js","/koaly-proto/_next/static/chunks/0mz_sb___sp2z.js"],"default"]
+6:I[97367,["/koaly-proto/_next/static/chunks/0eebejc4s_bj-.js","/koaly-proto/_next/static/chunks/14d95v2q-d4b-.js","/koaly-proto/_next/static/chunks/0u9-mnmqvy7vl.js"],"OutletBoundary"]
 7:"$Sreact.suspense"
-0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],[["$","script","script-0",{"src":"/koaly-proto/_next/static/chunks/0xh-6y7gyik9p.js","async":true}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"5kbidGm2pjK3aUUF63Ob_"}
+0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],[["$","script","script-0",{"src":"/koaly-proto/_next/static/chunks/0mz_sb___sp2z.js","async":true}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"VQrRlarSDtE-6CjaiklwF"}
 4:{}
 5:"$0:rsc:props:children:0:props:serverProvidedParams:params"
 8:null
