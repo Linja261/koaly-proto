@@ -24,6 +24,15 @@ export type DayRecord = {
   exercisesTotal: number;
 };
 
+export type Supplement = {
+  id: string;
+  name: string;
+  dose: string;
+  schedule: string;
+  reason: string;
+  takenToday: boolean;
+};
+
 export type Patient = {
   id: string;
   name: string;
@@ -31,6 +40,7 @@ export type Patient = {
   therapist: string;
   rehabSummary: string;
   dietConstraints: string[];
+  supplements: Supplement[];
   painLevel: number;
   energyLevel: number;
   streakDays: number;
@@ -50,6 +60,40 @@ export const anna: Patient = {
   rehabSummary:
     "Chronische Rückenschmerzen nach Beckenboden-OP (2023). Eisenmangel, Laktoseintoleranz. Fokus: Beckenboden, untere Wirbelsäule, Ernährung eisenreich.",
   dietConstraints: ["laktosefrei", "eisenreich", "zuckerarm"],
+  supplements: [
+    {
+      id: "s1",
+      name: "Eisen-Bisglycinat",
+      dose: "25 mg",
+      schedule: "morgens, nüchtern",
+      reason: "Eisenmangel laut Blutbild 03/2026",
+      takenToday: false,
+    },
+    {
+      id: "s2",
+      name: "Vitamin D3 + K2",
+      dose: "2000 IE",
+      schedule: "zur Hauptmahlzeit",
+      reason: "Niedriger Vitamin-D-Spiegel, Unterstützung Knochenstoffwechsel",
+      takenToday: false,
+    },
+    {
+      id: "s3",
+      name: "Magnesiumcitrat",
+      dose: "300 mg",
+      schedule: "abends",
+      reason: "Muskelentspannung, unterstützt Beckenbodenarbeit",
+      takenToday: false,
+    },
+    {
+      id: "s4",
+      name: "Omega-3 (EPA/DHA)",
+      dose: "1000 mg",
+      schedule: "zum Essen",
+      reason: "Entzündungshemmend, Gelenkunterstützung",
+      takenToday: false,
+    },
+  ],
   painLevel: 4,
   energyLevel: 6,
   streakDays: 5,
@@ -115,6 +159,24 @@ export const markus: Patient = {
   therapist: "Dr. Miriam Sommer",
   rehabSummary: "Schulter-Impingement rechts, sitzender Beruf. Fokus: Mobilität, Kräftigung Schulterblatt.",
   dietConstraints: ["entzündungshemmend"],
+  supplements: [
+    {
+      id: "m-s1",
+      name: "Kurkuma + Piperin",
+      dose: "500 mg",
+      schedule: "zum Essen",
+      reason: "Entzündungshemmend bei Schulter-Impingement",
+      takenToday: false,
+    },
+    {
+      id: "m-s2",
+      name: "Omega-3",
+      dose: "1500 mg",
+      schedule: "zum Essen",
+      reason: "Gelenke, anti-inflammatorisch",
+      takenToday: false,
+    },
+  ],
   painLevel: 7,
   energyLevel: 4,
   streakDays: 0,
@@ -141,6 +203,16 @@ export const sonja: Patient = {
   therapist: "Dr. Miriam Sommer",
   rehabSummary: "Läuferknie nach Halbmarathon. Fokus: Hüftabduktion, Quadrizeps-Balance, Lauftechnik.",
   dietConstraints: [],
+  supplements: [
+    {
+      id: "so-s1",
+      name: "Magnesium",
+      dose: "400 mg",
+      schedule: "nach dem Lauftraining",
+      reason: "Muskelregeneration, Krampfprophylaxe",
+      takenToday: false,
+    },
+  ],
   painLevel: 2,
   energyLevel: 8,
   streakDays: 12,
@@ -161,6 +233,19 @@ export const sonja: Patient = {
 };
 
 export const allPatients: Patient[] = [anna, markus, sonja];
+
+export const supplementLibrary = [
+  "Eisen-Bisglycinat",
+  "Vitamin D3 + K2",
+  "Magnesiumcitrat",
+  "Omega-3 (EPA/DHA)",
+  "Vitamin B12",
+  "Kurkuma + Piperin",
+  "Zink",
+  "Kollagen-Peptide",
+  "Probiotikum",
+  "Ashwagandha",
+];
 
 export const foodChips = [
   { label: "Haferporridge", tags: ["eisenreich", "laktosefrei"] },

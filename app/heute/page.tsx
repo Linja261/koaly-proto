@@ -8,13 +8,14 @@ import { Slider } from "@/components/ui/slider";
 import { Progress } from "@/components/ui/progress";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { anna, foodChips } from "@/lib/mock-data";
-import { Check, ChevronRight, Utensils, Dumbbell, Activity } from "lucide-react";
+import { Check, ChevronRight, Utensils, Dumbbell, Activity, Pill } from "lucide-react";
 
 export default function HeutePage() {
   const [doneIds, setDoneIds] = useState<string[]>([]);
   const [pain, setPain] = useState([anna.painLevel]);
   const [energy, setEnergy] = useState([anna.energyLevel]);
   const [selectedChips, setSelectedChips] = useState<string[]>([]);
+  const [supplementsTaken, setSupplementsTaken] = useState<string[]>([]);
 
   const done = doneIds.length;
   const total = anna.exercises.length;
@@ -132,6 +133,73 @@ export default function HeutePage() {
               </div>
               <Slider value={energy} onValueChange={setEnergy} max={10} step={1} />
             </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardContent className="p-5">
+          <div className="mb-3 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Pill className="h-4 w-4 text-emerald-700" />
+              <h2 className="font-semibold">Nahrungsergänzung</h2>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-xs text-slate-500">
+                {supplementsTaken.length}/{anna.supplements.length}
+              </span>
+              <Link
+                href="/nahrungsergaenzung"
+                className="text-xs text-slate-500 hover:text-slate-900"
+              >
+                Alle →
+              </Link>
+            </div>
+          </div>
+          <div className="space-y-1.5">
+            {anna.supplements.slice(0, 3).map((s) => {
+              const isTaken = supplementsTaken.includes(s.id);
+              return (
+                <button
+                  key={s.id}
+                  onClick={() =>
+                    setSupplementsTaken((prev) =>
+                      prev.includes(s.id) ? prev.filter((i) => i !== s.id) : [...prev, s.id]
+                    )
+                  }
+                  className={`flex w-full items-center gap-3 rounded-xl border p-2.5 text-left transition ${
+                    isTaken
+                      ? "border-emerald-200 bg-emerald-50"
+                      : "border-slate-200 hover:bg-slate-50"
+                  }`}
+                >
+                  <span
+                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
+                      isTaken
+                        ? "border-emerald-600 bg-emerald-600"
+                        : "border-slate-300"
+                    }`}
+                  >
+                    {isTaken && <Check className="h-3.5 w-3.5 text-white" />}
+                  </span>
+                  <div className="flex-1 text-sm">
+                    <span className={isTaken ? "text-slate-500 line-through" : "font-medium"}>
+                      {s.name}
+                    </span>
+                    <span className="ml-2 font-mono text-xs text-slate-500">{s.dose}</span>
+                  </div>
+                  <span className="text-xs text-slate-400">{s.schedule.split(",")[0]}</span>
+                </button>
+              );
+            })}
+            {anna.supplements.length > 3 && (
+              <Link
+                href="/nahrungsergaenzung"
+                className="block pt-1 text-center text-xs text-slate-500 hover:text-slate-900"
+              >
+                + {anna.supplements.length - 3} weitere
+              </Link>
+            )}
           </div>
         </CardContent>
       </Card>

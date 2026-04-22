@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { toast } from "sonner";
 import type { Patient } from "@/lib/mock-data";
-import { anna } from "@/lib/mock-data";
+import { anna, supplementLibrary } from "@/lib/mock-data";
 import {
   ArrowLeft,
   Sparkles,
@@ -16,6 +16,7 @@ import {
   X,
   FileText,
   MessageSquare,
+  Pill,
 } from "lucide-react";
 import {
   ResponsiveContainer,
@@ -44,6 +45,29 @@ export function PatientDetail({ patient }: { patient: Patient }) {
     exercisesSource.map((e) => e.name)
   );
   const [newExercise, setNewExercise] = useState<string | null>(null);
+
+  const supplementsSource = patient.supplements.length > 0 ? patient.supplements : anna.supplements;
+  const [plannedSupplements, setPlannedSupplements] = useState(
+    supplementsSource.map((s) => ({ name: s.name, dose: s.dose, schedule: s.schedule }))
+  );
+  const [showSupplementPicker, setShowSupplementPicker] = useState(false);
+
+  const addSupplement = (name: string) => {
+    if (plannedSupplements.some((s) => s.name === name)) return;
+    setPlannedSupplements((prev) => [
+      ...prev,
+      { name, dose: "1 × täglich", schedule: "zum Essen" },
+    ]);
+    setShowSupplementPicker(false);
+    toast.success(`${name} empfohlen`, {
+      description: `${patient.name.split(" ")[0]} sieht es beim nächsten Öffnen.`,
+    });
+  };
+
+  const removeSupplement = (name: string) => {
+    setPlannedSupplements((prev) => prev.filter((s) => s.name !== name));
+    toast(`${name} entfernt`);
+  };
 
   const addExercise = (name: string) => {
     if (planExercises.includes(name)) return;
@@ -228,6 +252,88 @@ export function PatientDetail({ patient }: { patient: Patient }) {
               </button>
             </div>
           )}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardContent className="p-5">
+          <div className="mb-4 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Pill className="h-4 w-4 text-emerald-700" />
+              <h2 className="font-semibold">Empfohlene Nahrungsergänzung</h2>
+            </div>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => setShowSupplementPicker(true)}
+              className="gap-1"
+            >
+              <Plus className="h-4 w-4" />
+              Hinzufügen
+            </Button>
+          </div>
+
+          <div className="space-y-2">
+            {plannedSupplements.map((s) => (
+              <div
+                key={s.name}
+                className="flex items-start gap-3 rounded-xl border border-slate-200 p-3"
+              >
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-100">
+                  <Pill className="h-4 w-4 text-emerald-700" />
+                </div>
+                <div className="flex-1">
+                  <div className="flex flex-wrap items-baseline gap-2">
+                    <span className="text-sm font-medium">{s.name}</span>
+                    <span className="font-mono text-xs text-slate-500">{s.dose}</span>
+                  </div>
+                  <div className="text-xs text-slate-500">{s.schedule}</div>
+                </div>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => removeSupplement(s.name)}
+                  className="text-slate-400 hover:text-rose-600"
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
+            ))}
+            {plannedSupplements.length === 0 && (
+              <p className="text-sm text-slate-500">Keine Empfehlungen hinterlegt.</p>
+            )}
+          </div>
+
+          {showSupplementPicker && (
+            <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+              <div className="mb-2 text-xs font-medium text-slate-600">
+                Aus Bibliothek empfehlen
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {supplementLibrary
+                  .filter((n) => !plannedSupplements.some((s) => s.name === n))
+                  .map((n) => (
+                    <button
+                      key={n}
+                      onClick={() => addSupplement(n)}
+                      className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs transition hover:border-emerald-500 hover:bg-emerald-50"
+                    >
+                      + {n}
+                    </button>
+                  ))}
+              </div>
+              <button
+                onClick={() => setShowSupplementPicker(false)}
+                className="mt-2 text-xs text-slate-500 hover:text-slate-900"
+              >
+                Abbrechen
+              </button>
+            </div>
+          )}
+
+          <p className="mt-3 text-xs text-slate-500">
+            Basis: letztes Blutbild. KI-Insights schlagen künftig Anpassungen vor.
+          </p>
         </CardContent>
       </Card>
 

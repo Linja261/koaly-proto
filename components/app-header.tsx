@@ -17,6 +17,7 @@ export function AppHeader() {
   const patientLinks = [
     { href: "/heute", label: "Heute" },
     { href: "/ernaehrung", label: "Ernährung" },
+    { href: "/nahrungsergaenzung", label: "NEM" },
     { href: "/verlauf", label: "Verlauf" },
     { href: "/upload", label: "Upload" },
     { href: "/whatsapp", label: "WhatsApp" },
